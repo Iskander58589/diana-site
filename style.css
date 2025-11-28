@@ -1,0 +1,207 @@
+/* === РОЗОВЫЙ ФОН + основной стиль === */
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #ffb3dd;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Плавающий основной текст на фоне */
+body::before {
+    content: "DIANA ✦ BEAUTY ✦ MAGIC ✦ PRINCESS ✦ ";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300%;
+    height: 300%;
+    font-size: 60px;
+    color: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+    letter-spacing: 20px;
+    white-space: nowrap;
+    transform: rotate(-25deg);
+    animation: floatText 25s linear infinite;
+    pointer-events: none;
+    z-index: -3;
+}
+
+@keyframes floatText {
+    0% { transform: translate(-20%, -20%) rotate(-25deg); }
+    100% { transform: translate(-120%, -120%) rotate(-25deg); }
+}
+
+/* === Плавающие сердечки === */
+.heart-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4ebc;
+    font-size: 15px;
+    opacity: 0.6;
+    animation: floatHeart linear infinite;
+}
+
+@keyframes floatHeart {
+    0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity:0.5;}
+    50% { opacity:1; }
+    100% { transform: translateY(-20vh) translateX(50px) rotate(360deg); opacity:0; }
+}
+
+/* === Плавающие комплименты === */
+.compliment-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.compliment {
+    position: absolute;
+    font-size: 20px;
+    font-weight: bold;
+    color: rgba(255,255,255,0.25);
+    animation: floatCompliment linear infinite;
+}
+
+@keyframes floatCompliment {
+    0% { transform: translateY(100vh) translateX(0); opacity:0;}
+    50% { opacity:0.5;}
+    100% { transform: translateY(-20vh) translateX(50px); opacity:0;}
+}
+
+/* Главный блок */
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+    position: relative;
+    z-index: 5;
+}
+
+.hero-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    box-shadow: 0 0 20px rgba(255, 0, 150, 0.4);
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 42px;
+    color: #b60074;
+    text-shadow: 0 0 15px #ff9ada;
+    transition: text-shadow 0.3s;
+}
+
+h1:hover {
+    text-shadow: 0 0 25px #ff4ebc, 0 0 40px #ff7acb;
+}
+
+/* Биография */
+.bio {
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.9);
+    margin: 20px;
+    border-radius: 20px;
+}
+
+/* Почему она лучшая */
+.best {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.best-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 15px;
+    font-size: 18px;
+    box-shadow: 0 0 10px rgba(255,0,150,0.3);
+    backdrop-filter: blur(4px);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(255,0,150,0.5);
+}
+
+/* Галерея */
+.gallery {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.carousel {
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    margin: 25px auto;
+}
+
+.carousel .images img {
+    width: 100%;
+    display: none;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,0,150,0.3);
+}
+
+.carousel .images img.active {
+    display: block;
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ff7acb;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    color: white;
+}
+
+.prev { left: -15px; }
+.next { right: -15px; }
+
+.slideshow-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #ff4ebc;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 0 10px rgba(255, 0, 150, 0.5);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: white;
+    font-size: 14px;
+}

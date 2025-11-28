@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Слайд-шоу Дианы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="slideshow-body">
+
+    <div class="slideshow-container">
+        <img id="slide" src="images/pic1.jpg">
+        <button class="next big-next">&#10095;</button>
+        <button class="prev big-prev">&#10094;</button>
+    </div>
+
+    <script>
+        let i = 0;
+        const slides = ["images/pic1.jpg","images/pic2.jpg","images/pic3.jpg"];
+
+        const slide = document.getElementById("slide");
+
+        function show(n) {
+            i = (n + slides.length) % slides.length;
+            slide.src = slides[i];
+        }
+
+        document.querySelector(".big-next").onclick = () => show(i+1);
+        document.querySelector(".big-prev").onclick = () => show(i-1);
+    </script>
+
+</body>
+</html>
